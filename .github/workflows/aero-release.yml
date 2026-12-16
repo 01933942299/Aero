@@ -23,15 +23,13 @@ jobs:
 
       - name: Prepare signing keystore
         env:
-          KS1: ${{ secrets.FORGE_KS_1 }}
-          KS2: ${{ secrets.FORGE_KS_2 }}
-          KS3: ${{ secrets.FORGE_KS_3 }}
-          KS4: ${{ secrets.FORGE_KS_4 }}
+          KS_PASSPHRASE: ${{ secrets.FORGE_KS_PASSPHRASE }}
         run: |
           set -euo pipefail
-          test -n "$KS1$KS2$KS3$KS4" || { echo "Required release signing secret is missing." >&2; exit 1; }
+          test -n "$KS_PASSPHRASE" || { echo "Required release signing secret is missing." >&2; exit 1; }
           keystore_path="$RUNNER_TEMP/aero-release.keystore"
-          printf '%s' "$KS1$KS2$KS3$KS4" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > "$keystore_path"
+          base64 --decode .github/forge.keystore.enc.b64 > "$RUNNER_TEMP/forge.keystore.enc"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "$RUNNER_TEMP/forge.keystore.enc" -out "$keystore_path" -pass env:KS_PASSPHRASE
           test -s "$keystore_path"
           chmod 600 "$keystore_path"
           echo "FORGE_KEYSTORE=$keystore_path" >> "$GITHUB_ENV"
