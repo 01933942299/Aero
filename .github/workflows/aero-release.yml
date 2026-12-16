@@ -28,7 +28,7 @@ jobs:
           set -euo pipefail
           test -n "$KEYSTORE_BASE64" || { echo "Required release signing secret is missing." >&2; exit 1; }
           keystore_path="$RUNNER_TEMP/aero-release.keystore"
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
+          printf '%s' "$KEYSTORE_BASE64" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > "$keystore_path"
           test -s "$keystore_path"
           chmod 600 "$keystore_path"
           echo "FORGE_KEYSTORE=$keystore_path" >> "$GITHUB_ENV"
