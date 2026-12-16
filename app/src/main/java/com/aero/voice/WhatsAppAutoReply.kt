@@ -84,14 +84,13 @@ object WhatsAppAutoReply {
 
     private fun generateReply(ctx: Context, sender: String?, message: String): String {
         val key = Prefs.apiKey(ctx)
-        val fallback = "Namaste! Main abhi busy hoon, thodi der baad baat karta hoon."
+        val fallback = "জুয়েল এখন ব্যস্ত, একটু পরে কথা বলবেন।"
         if (key.isNullOrBlank()) return fallback
         return try {
             val prompt =
-                "You are Aero, replying on behalf of the phone owner in WhatsApp. " +
-                    "Craft a short, natural reply (max 18 words) in Hinglish for this incoming " +
-                    "message from ${sender ?: "someone"}: \"${message.take(200)}\". " +
-                    "Reply with ONLY the message text."
+                "তুমি Aero, ফোনের মালিকের হয়ে WhatsApp-এ উত্তর দিচ্ছ। সহজ, স্বাভাবিক বাংলায় সর্বোচ্চ ১৮ শব্দে " +
+                    "এই বার্তার উত্তর দাও: ${sender ?: "কেউ একজন"}-এর বার্তা \"${message.take(200)}\"। " +
+                    "শুধু উত্তরের লেখাটি দাও।"
             val url = "https://generativelanguage.googleapis.com/v1beta/models/" +
                 URLEncoder.encode(Prefs.modelId(ctx), "UTF-8") +
                 ":generateContent?key=" + URLEncoder.encode(key, "UTF-8")

@@ -707,7 +707,8 @@ class MainActivity : AppCompatActivity(), GeminiLiveClient.Listener {
                         }
                         "make_phone_call" -> {
                             val target = call.args.optString("target").trim()
-                            val spoken = DeviceActions.call(this@MainActivity, target)
+                            val spoken = SafetyGate.check("make_phone_call", "$target নম্বরে/ব্যক্তিকে ফোন কল করা", call.args.optBoolean("confirmed", false))
+                                ?: DeviceActions.call(this@MainActivity, target)
                             ToolResponse(call.id, call.name, JSONObject().put("status", spoken))
                         }
                         "end_call" -> {
@@ -717,18 +718,18 @@ class MainActivity : AppCompatActivity(), GeminiLiveClient.Listener {
                         "send_whatsapp_message" -> {
                             val target = call.args.optString("target").trim()
                             val message = call.args.optString("message").trim()
-                            val spoken = DeviceActions.whatsAppMessage(this@MainActivity, target, message)
+                            val spoken = SafetyGate.check("send_whatsapp_message", "$target-কে WhatsApp বার্তা পাঠানো: \"$message\"", call.args.optBoolean("confirmed", false)) ?: DeviceActions.whatsAppMessage(this@MainActivity, target, message)
                             ToolResponse(call.id, call.name, JSONObject().put("status", spoken))
                         }
                         "whatsapp_call" -> {
                             val target = call.args.optString("target").trim()
                             val video = call.args.optBoolean("video", false)
-                            val spoken = DeviceActions.whatsAppCall(this@MainActivity, target, video)
+                            val spoken = SafetyGate.check("whatsapp_call", "$target-কে WhatsApp ${if (video) "ভিডিও" else "ভয়েস"} কল করা", call.args.optBoolean("confirmed", false)) ?: DeviceActions.whatsAppCall(this@MainActivity, target, video)
                             ToolResponse(call.id, call.name, JSONObject().put("status", spoken))
                         }
                         "app_click" -> {
                             val text = call.args.optString("text").trim()
-                            val spoken = DeviceActions.clickByText(this@MainActivity, text)
+                            val spoken = if (SafetyGate.isSensitiveLabel(text)) (SafetyGate.check("app_click", "\"$text\" বোতামে চাপ দেওয়া", call.args.optBoolean("confirmed", false)) ?: DeviceActions.clickByText(this@MainActivity, text)) else DeviceActions.clickByText(this@MainActivity, text)
                             ToolResponse(call.id, call.name, JSONObject().put("status", spoken))
                         }
                         "app_type" -> {

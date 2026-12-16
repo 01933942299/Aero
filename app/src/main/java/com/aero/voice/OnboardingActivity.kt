@@ -73,7 +73,7 @@ class OnboardingActivity : AppCompatActivity() {
 
     private fun startTypewriter() {
         val tv = findViewById<TextView>(R.id.typingText)
-        val full = "Welcome to Aero ✨"
+        val full = "Aero-তে স্বাগতম ✨"
         val timer = object : Runnable {
             var i = 0
             override fun run() {
@@ -106,14 +106,14 @@ class OnboardingActivity : AppCompatActivity() {
         val input = findViewById<EditText>(R.id.apiInput)
         val key = input.text.toString().trim()
         if (key.isEmpty()) {
-            failEntry("Pehle API key daalo — upar wale button se free key banao.")
+            failEntry("জুয়েল, আগে API key দাও। উপরের বোতামে Google AI Studio থেকে বিনা মূল্যে key তৈরি করো।")
             return
         }
         val status = findViewById<TextView>(R.id.apiStatus)
         val btn = findViewById<MaterialButton>(R.id.testApiBtn)
         btn.isEnabled = false
         status.setTextColor(resources.getColor(R.color.text_secondary, null))
-        status.text = "Checking… ek second"
+        status.text = "যাচাই হচ্ছে… একটু অপেক্ষা করো"
 
         Thread {
             val ok = try {
@@ -135,10 +135,10 @@ class OnboardingActivity : AppCompatActivity() {
                 if (ok) {
                     Prefs.save(this, key, Prefs.voice(this))
                     status.setTextColor(resources.getColor(R.color.accent, null))
-                    status.text = "✅ API key sahi hai! Shuru karte hain…"
+                    status.text = "✅ API key ঠিক আছে, জুয়েল! শুরু করা যাক…"
                     handler.postDelayed({ flipper.showNext() }, 700L)
                 } else {
-                    failEntry("API key kaam nahi kar rahi. Dobara check karo ya nayi key banao.")
+                    failEntry("API key কাজ করছে না। আবার যাচাই করো, অথবা নতুন বিনা মূল্যের key তৈরি করো।")
                 }
             }
         }.start()
@@ -165,7 +165,7 @@ class OnboardingActivity : AppCompatActivity() {
         val name = findViewById<EditText>(R.id.nameInput).text.toString().trim()
         if (name.isNotEmpty()) {
             Prefs.setUserName(this, name)
-            MemoryStore.add(this, "Mera naam $name hai.")
+            MemoryStore.add(this, "আমার নাম $name।")
         }
         flipper.showNext()
     }
@@ -176,9 +176,9 @@ class OnboardingActivity : AppCompatActivity() {
         if (hobbies.isNotEmpty()) {
             Prefs.setUserHobbies(this, hobbies)
             if (name.isNotEmpty()) {
-                MemoryStore.add(this, "$name ko $hobbies pasand hain.")
+                MemoryStore.add(this, "$name-এর পছন্দ $hobbies।")
             } else {
-                MemoryStore.add(this, "Mujhe $hobbies pasand hain.")
+                MemoryStore.add(this, "আমার পছন্দ $hobbies।")
             }
         }
         Prefs.setOnboarded(this, true)

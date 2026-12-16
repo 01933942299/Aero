@@ -43,11 +43,11 @@ object ScreenAgent {
 
     /** Starts the agent for [goal]. Returns immediately with a status string. */
     fun start(ctx: Context, goal: String): String {
-        if (running) return "Agent pehle se chal raha hai."
-        if (goal.isBlank()) return "Goal batao — kya karna hai?"
+        if (running) return "জুয়েল, কাজটি আগেই চলছে।"
+        if (goal.isBlank()) return "জুয়েল, কী কাজ করব বলো।"
         if (!AeroAccessibilityService.isEnabled()) {
             ScreenShareHelper.openAccessibilitySettings(ctx)
-            return "Pehle Accessibility permission ON karo (khul raha hai)."
+            return "জুয়েল, আগে অ্যাক্সেসিবিলিটি অনুমতি চালু করো। সেটিংস খুলছে।"
         }
         // Ensure screen vision is available (consent once; frames are in-memory only).
         ScreenShareHelper.ensureScreenShare(ctx)
@@ -61,7 +61,7 @@ object ScreenAgent {
                 running = false
             }
         }
-        return "Agent shuru: \"$goal\" — screen dekh raha hoon aur kaam kar raha hoon."
+        return "জুয়েল, কাজ শুরু করছি: \"$goal\"। স্ক্রিন দেখে এগোচ্ছি।"
     }
 
     private suspend fun execute(ctx: Context, goal: String) {
@@ -80,16 +80,23 @@ object ScreenAgent {
             when {
                 action == null -> {
                     log("model failed, stopping")
-                    speak(ctx, "Agent ruk gaya — screen samajh nahi paya.")
+                    speak(ctx, "জুয়েল, স্ক্রিন বুঝতে পারিনি, তাই কাজ থামিয়েছি।")
                     return
                 }
                 action.action == "done" -> {
                     log("goal complete: ${action.target}")
-                    speak(ctx, "Kaam ho gaya: ${action.target.ifBlank { goal }}")
+                    speak(ctx, "জুয়েল, কাজ শেষ হয়েছে: ${action.target.ifBlank { goal }}")
                     return
                 }
                 action.action == "fail" -> {
-                    speak(ctx, "Agent kaam nahi kar paya: ${action.target}")
+                    speak(ctx, "জুয়েল, কাজটি করতে পারিনি: ${action.target}")
+                    return
+                }
+                action.action == "tap" && SafetyGate.isSensitiveLabel(action.target) -> {
+                    speak(
+                        ctx,
+                        "জুয়েল, ‘${action.target}’ সংবেদনশীল বোতাম। এটি চাপতে হলে নিজে হাতে চাপুন বা স্পষ্টভাবে নিশ্চিত করুন। কাজ থামিয়েছি।"
+                    )
                     return
                 }
                 else -> {
@@ -99,7 +106,7 @@ object ScreenAgent {
                 }
             }
         }
-        speak(ctx, "Max steps ho gaye. Goal poora ho gaya ya rukna pada.")
+        speak(ctx, "জুয়েল, কাজের ধাপের সীমায় পৌঁছেছি। কাজ শেষ হয়েছে অথবা থামতে হয়েছে।")
     }
 
     private data class Action(val action: String, val target: String)
@@ -181,7 +188,7 @@ object ScreenAgent {
     }
 
     private fun executeAction(ctx: Context, a: Action): Boolean = when (a.action) {
-        "tap" -> AeroAccessibilityService.requestClickByText(a.target)
+        "tap" -> if (SafetyGate.isSensitiveLabel(a.target)) false else AeroAccessibilityService.requestClickByText(a.target)
         "type" -> AeroAccessibilityService.requestTypeText(a.target)
         "scroll" -> AeroAccessibilityService.requestScroll(a.target == "down")
         "back" -> AeroAccessibilityService.requestBack()

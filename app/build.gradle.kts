@@ -12,7 +12,10 @@ val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
-val releaseStoreFile = localProps.getProperty("AERO_STORE_FILE")
+// CI signing (GitHub Actions secrets) takes precedence; local.properties is
+// the developer fallback. Keystore itself is never committed.
+val envStoreFile = System.getenv("FORGE_KEYSTORE")?.takeIf { it.isNotBlank() }
+val releaseStoreFile = envStoreFile ?: localProps.getProperty("AERO_STORE_FILE")
 val hasReleaseSigning = releaseStoreFile != null
 
 android {
@@ -23,8 +26,8 @@ android {
         applicationId = "com.aero.voice"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.0.0-bn"
 
         externalNativeBuild {
             cmake {
@@ -46,10 +49,13 @@ android {
     signingConfigs {
         if (hasReleaseSigning) {
             create("release") {
-                storeFile = rootProject.file(releaseStoreFile!!)
-                storePassword = localProps.getProperty("AERO_STORE_PASSWORD")
-                keyAlias = localProps.getProperty("AERO_KEY_ALIAS")
-                keyPassword = localProps.getProperty("AERO_KEY_PASSWORD")
+                storeFile = if (envStoreFile != null) file(releaseStoreFile!!) else rootProject.file(releaseStoreFile!!)
+                storePassword = System.getenv("FORGE_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() }
+                    ?: localProps.getProperty("AERO_STORE_PASSWORD")
+                keyAlias = System.getenv("FORGE_KEY_ALIAS")?.takeIf { it.isNotBlank() }
+                    ?: localProps.getProperty("AERO_KEY_ALIAS")
+                keyPassword = System.getenv("FORGE_KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+                    ?: localProps.getProperty("AERO_KEY_PASSWORD")
             }
         }
     }

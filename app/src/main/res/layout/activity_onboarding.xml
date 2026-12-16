@@ -56,7 +56,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:gravity="center"
-                    android:text="Aero ko chalane ke liye Google AI Studio ki free API key chahiye."
+                    android:text="Aero চালাতে Google AI Studio-এর বিনামূল্যের API key দরকার।"
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
 
@@ -67,7 +67,7 @@
                     android:layout_marginTop="20dp"
                     app:cornerRadius="12dp"
                     app:backgroundTint="@color/orb_purple"
-                    android:text="Get API Key — Google AI Studio"
+                    android:text="API Key নিন — Google AI Studio"
                     android:textColor="@android:color/white"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -77,7 +77,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:gravity="center"
-                    android:text="Wahan jake: Create API key → copy (AIza… se shuru hoti hai)"
+                    android:text="সেখানে Create API key → কপি করুন (AIza… দিয়ে শুরু হয়)"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
@@ -87,7 +87,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:background="@drawable/bg_input"
-                    android:hint="Paste API key yahan…"
+                    android:hint="এখানে API key পেস্ট করুন…"
                     android:inputType="textPassword"
                     android:padding="14dp"
                     android:textColor="@color/text_primary"
@@ -108,7 +108,7 @@
                     android:layout_marginTop="4dp"
                     app:cornerRadius="12dp"
                     app:backgroundTint="@color/accent"
-                    android:text="Test My API Key"
+                    android:text="আমার API key পরীক্ষা করুন"
                     android:textColor="@android:color/white"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -136,7 +136,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tumhara naam kya hai?"
+                android:text="আপনার নাম কী?"
                 android:textColor="@color/text_primary"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -147,7 +147,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:background="@drawable/bg_input"
-                android:hint="Apna naam likho…"
+                android:hint="আপনার নাম লিখুন…"
                 android:inputType="textPersonName"
                 android:padding="14dp"
                 android:textColor="@color/text_primary"
@@ -167,7 +167,7 @@
                     android:layout_weight="1"
                     app:cornerRadius="12dp"
                     app:backgroundTint="#1F2937"
-                    android:text="Skip"
+                    android:text="এড়িয়ে যান"
                     android:textColor="@android:color/white"
                     android:textSize="14sp" />
 
@@ -182,7 +182,7 @@
                     android:layout_weight="1"
                     app:cornerRadius="12dp"
                     app:backgroundTint="@color/accent"
-                    android:text="Next"
+                    android:text="পরবর্তী"
                     android:textColor="@android:color/white"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -201,7 +201,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Kya pasand hai tumhe?"
+                android:text="আপনার কী ভালো লাগে?"
                 android:textColor="@color/text_primary"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -211,7 +211,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:gravity="center"
-                android:text="Hobbies, music, games, kuch bhi — Aero yaad rakhega."
+                android:text="শখ, গান, গেম—যা খুশি লিখুন, Aero মনে রাখবে।"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
@@ -221,7 +221,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:background="@drawable/bg_input"
-                android:hint="e.g. cricket, coding, music…"
+                android:hint="যেমন: ক্রিকেট, কোডিং, গান…"
                 android:padding="14dp"
                 android:textColor="@color/text_primary"
                 android:textColorHint="@color/text_secondary"
@@ -240,7 +240,7 @@
                     android:layout_weight="1"
                     app:cornerRadius="12dp"
                     app:backgroundTint="#1F2937"
-                    android:text="Skip"
+                    android:text="এড়িয়ে যান"
                     android:textColor="@android:color/white"
                     android:textSize="14sp" />
 
@@ -255,7 +255,7 @@
                     android:layout_weight="1"
                     app:cornerRadius="12dp"
                     app:backgroundTint="@color/accent"
-                    android:text="Start Aero 🚀"
+                    android:text="Aero শুরু করুন 🚀"
                     android:textColor="@android:color/white"
                     android:textSize="14sp"
                     android:textStyle="bold" />

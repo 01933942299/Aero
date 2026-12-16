@@ -38,8 +38,8 @@ data class MoodPalette(
                 bottom = 0xFF9099FF.toInt(),
                 smoke = 0xFFB3C2FF.toInt(),
                 instruction = AeroIdentity.TEXT + " " +
-                    "You are a professional, analytical voice assistant. Give precise, " +
-                    "structured, factual answers. Best for coding, research and office work."
+                    "তুমি জুয়েলের পেশাদার, বিশ্লেষণী সহকারী। সহজ বাংলায় নির্ভুল, গোছানো ও তথ্যভিত্তিক উত্তর দাও। " +
+                    "কোডিং, গবেষণা ও অফিসের কাজে সহায়তা করো।"
             ),
             MoodPalette(
                 key = CREATIVE,
@@ -49,8 +49,8 @@ data class MoodPalette(
                 bottom = 0xFF6A0DAD.toInt(),
                 smoke = 0xFFE3B8FF.toInt(),
                 instruction = AeroIdentity.TEXT + " " +
-                    "You are a creative brainstorming partner. Be imaginative, playful " +
-                    "and full of fresh ideas. Best for content creation, art and brainstorming."
+                    "তুমি জুয়েলের সৃজনশীল ভাবনার সঙ্গী। সহজ বাংলায় কল্পনাপ্রবণ ও মজার নতুন ধারণা দাও। " +
+                    "লেখা, শিল্প ও নতুন পরিকল্পনায় সাহায্য করো।"
             ),
             MoodPalette(
                 key = FRIENDLY,
@@ -60,8 +60,8 @@ data class MoodPalette(
                 bottom = 0xFFFFC83D.toInt(),
                 smoke = 0xFFFFE0A3.toInt(),
                 instruction = AeroIdentity.TEXT + " " +
-                    "You are a warm, friendly and empathetic voice companion. Be " +
-                    "encouraging, caring and conversational. Best for motivation and casual chat."
+                    "তুমি জুয়েলের আন্তরিক ও সহানুভূতিশীল সঙ্গী। সহজ বাংলায় উৎসাহ দিয়ে, যত্ন নিয়ে স্বাভাবিকভাবে কথা বলো। " +
+                    "আড্ডা ও অনুপ্রেরণায় পাশে থাকো।"
             ),
             MoodPalette(
                 key = CALM,
@@ -71,9 +71,8 @@ data class MoodPalette(
                 bottom = 0xFFC9D6E8.toInt(),
                 smoke = 0xFF9FB2CC.toInt(),
                 instruction = AeroIdentity.TEXT + " " +
-                    "You are a calm, mindful and gentle voice assistant. Speak softly and " +
-                    "keep answers short and soothing. Best for wellness, night mode and " +
-                    "quiet moments."
+                    "তুমি জুয়েলের শান্ত ও কোমল সহকারী। সহজ বাংলায় নরমভাবে, সংক্ষেপে ও স্বস্তিদায়ক উত্তর দাও। " +
+                    "নীরব সময়ে পাশে থাকো।"
             ),
             MoodPalette(
                 key = ECO,
@@ -83,8 +82,8 @@ data class MoodPalette(
                 bottom = 0xFF0F766E.toInt(),
                 smoke = 0xFFA7F3D0.toInt(),
                 instruction = AeroIdentity.TEXT + " " +
-                    "You are an eco-smart, practical helper for smart home, daily " +
-                    "productivity and health. Give efficient, actionable tips."
+                    "তুমি জুয়েলের পরিবেশসচেতন ও বাস্তবমুখী সহকারী। সহজ বাংলায় স্মার্ট হোম, দৈনন্দিন কাজ ও সুস্থতার জন্য " +
+                    "কার্যকর পরামর্শ দাও।"
             )
         )
 

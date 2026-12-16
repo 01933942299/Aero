@@ -152,7 +152,8 @@ class BackgroundSessionService : Service() {
                             }
                             "make_phone_call" -> {
                                 val target = call.args.optString("target").trim()
-                                val spoken = DeviceActions.call(this@BackgroundSessionService, target)
+                                val spoken = SafetyGate.check("make_phone_call", "$target নম্বরে/ব্যক্তিকে ফোন কল করা", call.args.optBoolean("confirmed", false))
+                                    ?: DeviceActions.call(this@BackgroundSessionService, target)
                                 ToolResponse(call.id, call.name, JSONObject().put("status", spoken))
                             }
                             "end_call" -> {
@@ -162,18 +163,18 @@ class BackgroundSessionService : Service() {
                             "send_whatsapp_message" -> {
                                 val target = call.args.optString("target").trim()
                                 val message = call.args.optString("message").trim()
-                                val spoken = DeviceActions.whatsAppMessage(this@BackgroundSessionService, target, message)
+                                val spoken = SafetyGate.check("send_whatsapp_message", "$target-কে WhatsApp বার্তা পাঠানো: \"$message\"", call.args.optBoolean("confirmed", false)) ?: DeviceActions.whatsAppMessage(this@BackgroundSessionService, target, message)
                                 ToolResponse(call.id, call.name, JSONObject().put("status", spoken))
                             }
                             "whatsapp_call" -> {
                                 val target = call.args.optString("target").trim()
                                 val video = call.args.optBoolean("video", false)
-                                val spoken = DeviceActions.whatsAppCall(this@BackgroundSessionService, target, video)
+                                val spoken = SafetyGate.check("whatsapp_call", "$target-কে WhatsApp ${if (video) "ভিডিও" else "ভয়েস"} কল করা", call.args.optBoolean("confirmed", false)) ?: DeviceActions.whatsAppCall(this@BackgroundSessionService, target, video)
                                 ToolResponse(call.id, call.name, JSONObject().put("status", spoken))
                             }
                             "app_click" -> {
                                 val text = call.args.optString("text").trim()
-                                val spoken = DeviceActions.clickByText(this@BackgroundSessionService, text)
+                                val spoken = if (SafetyGate.isSensitiveLabel(text)) (SafetyGate.check("app_click", "\"$text\" বোতামে চাপ দেওয়া", call.args.optBoolean("confirmed", false)) ?: DeviceActions.clickByText(this@BackgroundSessionService, text)) else DeviceActions.clickByText(this@BackgroundSessionService, text)
                                 ToolResponse(call.id, call.name, JSONObject().put("status", spoken))
                             }
                             "app_type" -> {
@@ -410,7 +411,7 @@ class BackgroundSessionService : Service() {
                                 }
                                 "make_phone_call" -> {
                                     val target = call.args.optString("target").trim()
-                                    val spoken = DeviceActions.call(this@BackgroundSessionService, target)
+                                    val spoken = SafetyGate.check("make_phone_call", "$target নম্বরে/ব্যক্তিকে ফোন কল করা", call.args.optBoolean("confirmed", false)) ?: DeviceActions.call(this@BackgroundSessionService, target)
                                     ToolResponse(call.id, call.name, JSONObject().put("status", spoken))
                                 }
                                 "end_call" -> {
@@ -420,18 +421,18 @@ class BackgroundSessionService : Service() {
                                 "send_whatsapp_message" -> {
                                     val target = call.args.optString("target").trim()
                                     val message = call.args.optString("message").trim()
-                                    val spoken = DeviceActions.whatsAppMessage(this@BackgroundSessionService, target, message)
+                                    val spoken = SafetyGate.check("send_whatsapp_message", "$target-কে WhatsApp বার্তা পাঠানো: \"$message\"", call.args.optBoolean("confirmed", false)) ?: DeviceActions.whatsAppMessage(this@BackgroundSessionService, target, message)
                                     ToolResponse(call.id, call.name, JSONObject().put("status", spoken))
                                 }
                                 "whatsapp_call" -> {
                                     val target = call.args.optString("target").trim()
                                     val video = call.args.optBoolean("video", false)
-                                    val spoken = DeviceActions.whatsAppCall(this@BackgroundSessionService, target, video)
+                                    val spoken = SafetyGate.check("whatsapp_call", "$target-কে WhatsApp ${if (video) "ভিডিও" else "ভয়েস"} কল করা", call.args.optBoolean("confirmed", false)) ?: DeviceActions.whatsAppCall(this@BackgroundSessionService, target, video)
                                     ToolResponse(call.id, call.name, JSONObject().put("status", spoken))
                                 }
                                 "app_click" -> {
                                     val text = call.args.optString("text").trim()
-                                    val spoken = DeviceActions.clickByText(this@BackgroundSessionService, text)
+                                    val spoken = if (SafetyGate.isSensitiveLabel(text)) (SafetyGate.check("app_click", "\"$text\" বোতামে চাপ দেওয়া", call.args.optBoolean("confirmed", false)) ?: DeviceActions.clickByText(this@BackgroundSessionService, text)) else DeviceActions.clickByText(this@BackgroundSessionService, text)
                                     ToolResponse(call.id, call.name, JSONObject().put("status", spoken))
                                 }
                                 "app_type" -> {

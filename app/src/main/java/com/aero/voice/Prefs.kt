@@ -22,7 +22,7 @@ object Prefs {
 
     const val DEFAULT_MODEL = "gemini-3.8-live"
     const val DEFAULT_VOICE = "Kore"
-    const val DEFAULT_PROMPT = "You are a helpful voice assistant. Answer concisely and naturally. " + AeroIdentity.TEXT
+    const val DEFAULT_PROMPT = "তুমি Aero, জুয়েলের সহায়ক ভয়েস অ্যাসিস্ট্যান্ট। সহজ, স্বাভাবিক বাংলায় সংক্ষেপে উত্তর দাও। " + AeroIdentity.TEXT
     const val DEFAULT_WAKE_PHRASE = "wake up"
 
     fun apiKey(ctx: Context): String? =

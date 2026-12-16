@@ -253,7 +253,7 @@
                 android:textColor="@android:color/white"
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:text="⚙️ Developer Mode" />
+                android:text="⚙️ ডেভেলপার মোড" />
 
             <TextView
                 android:id="@+id/settingsStatus"

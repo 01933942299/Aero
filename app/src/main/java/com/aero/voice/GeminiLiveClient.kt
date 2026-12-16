@@ -55,14 +55,11 @@ class GeminiLiveClient(
 
         private val INTERNET_INSTRUCTIONS = AeroIdentity.TEXT + """
  
-            Internet access is fully automatic and asynchronous: you NEVER call
-            the web_search tool and you NEVER pause or wait. When the user asks
-            about news, current events, weather, prices, sports or anything
-            recent, answer immediately with what you know (or say you will
-            check), and keep talking normally. The app searches quietly in the
-            background and may send you a "[Search result]" or "[Search failed]"
-            message during the conversation — use it to add a short natural
-            follow-up in the user's language (Hinglish if they speak Hinglish).
+            ইন্টারনেট অনুসন্ধান নিজে থেকেই পেছনে চলে: `web_search` কখনও কল করবে না,
+            ফলের জন্য থেমে থাকবে না। খবর, আবহাওয়া, দাম, খেলা বা সাম্প্রতিক বিষয়
+            এলে জানা তথ্য দিয়ে সঙ্গে সঙ্গে উত্তর দাও, অথবা খুঁজে দেখবে বলো।
+            "[Search result]" বা "[Search failed]" বার্তা এলে সহজ স্বাভাবিক বাংলায়
+            ছোট করে অনুসরণী উত্তর দাও এবং জুয়েল বলে সম্বোধন করো।
             You also receive live camera and screen-share images as video frames
             whenever those features are ACTIVE. Only describe what you actually
             see in recent frames. If you have NOT received frames recently,
@@ -120,6 +117,7 @@ class GeminiLiveClient(
                     put("responseModalities", org.json.JSONArray(arrayOf("AUDIO")))
                     put("temperature", 1.0)
                     put("speechConfig", JSONObject().apply {
+                        put("languageCode", "bn-BD")
                         put("voiceConfig", JSONObject().apply {
                             put("prebuiltVoiceConfig", JSONObject().apply {
                                 put("voiceName", voice)
@@ -238,7 +236,7 @@ class GeminiLiveClient(
                 put("name", "make_phone_call")
                 put(
                     "description",
-                    "Place a phone call to a contact name or a phone number."
+                    "For a phone call, first call without confirmed and ask জুয়েল in Bengali to confirm exactly this call. Only after explicit yes, re-call with identical arguments and confirmed=true."
                 )
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
@@ -246,6 +244,10 @@ class GeminiLiveClient(
                         put("target", JSONObject().apply {
                             put("type", "STRING")
                             put("description", "Contact name or phone number to call.")
+                        })
+                        put("confirmed", JSONObject().apply {
+                            put("type", "BOOLEAN")
+                            put("description", "Set true only after জুয়েল explicitly says yes to this exact call.")
                         })
                     })
                     put("required", JSONArray().put("target"))
@@ -275,7 +277,7 @@ class GeminiLiveClient(
                 put("name", "send_whatsapp_message")
                 put(
                     "description",
-                    "Open WhatsApp and send a text message to a contact name or phone number."
+                    "To send a WhatsApp message, first call without confirmed and ask জুয়েল in Bengali to confirm exactly this message. Only after explicit yes, re-call with identical arguments and confirmed=true."
                 )
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
@@ -287,6 +289,10 @@ class GeminiLiveClient(
                         put("message", JSONObject().apply {
                             put("type", "STRING")
                             put("description", "The message text to send.")
+                        })
+                        put("confirmed", JSONObject().apply {
+                            put("type", "BOOLEAN")
+                            put("description", "Set true only after জুয়েল explicitly says yes to this exact message.")
                         })
                     })
                     put("required", JSONArray().put("target").put("message"))
@@ -300,7 +306,7 @@ class GeminiLiveClient(
                 put("name", "whatsapp_call")
                 put(
                     "description",
-                    "Start a WhatsApp voice or video call with a contact name or phone number."
+                    "For a WhatsApp call, first call without confirmed and ask জুয়েল in Bengali to confirm exactly this call. Only after explicit yes, re-call with identical arguments and confirmed=true."
                 )
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
@@ -312,6 +318,10 @@ class GeminiLiveClient(
                         put("video", JSONObject().apply {
                             put("type", "BOOLEAN")
                             put("description", "true for video call, false for voice call.")
+                        })
+                        put("confirmed", JSONObject().apply {
+                            put("type", "BOOLEAN")
+                            put("description", "Set true only after জুয়েল explicitly says yes to this exact call.")
                         })
                     })
                     put("required", JSONArray().put("target").put("video"))
@@ -325,8 +335,7 @@ class GeminiLiveClient(
                 put("name", "app_click")
                 put(
                     "description",
-                    "Tap a button/link/element on the current screen by its visible text. " +
-                        "Use for navigating inside any app (e.g. tap 'Like', tap 'Search', tap 'Next')."
+                    "To tap a screen element, first call without confirmed and ask জুয়েল in Bengali to confirm exactly this tap. Only after explicit yes, re-call with identical arguments and confirmed=true."
                 )
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
@@ -334,6 +343,10 @@ class GeminiLiveClient(
                         put("text", JSONObject().apply {
                             put("type", "STRING")
                             put("description", "Visible text of the element to tap.")
+                        })
+                        put("confirmed", JSONObject().apply {
+                            put("type", "BOOLEAN")
+                            put("description", "Set true only after জুয়েল explicitly says yes to this exact tap.")
                         })
                     })
                     put("required", JSONArray().put("text"))
@@ -798,9 +811,8 @@ class GeminiLiveClient(
                 put("name", "whatsapp_autoreply")
                 put(
                     "description",
-                    "Control WhatsApp auto-reply: enable/disable, or allow-list one " +
-                        "contact. When enabled, Aero replies on its own to incoming " +
-                        "WhatsApp messages (via AI) while the user is busy."
+                    "Control WhatsApp auto-reply: enable/disable, or allow-list one contact. " +
+                        "To enable it, first call without confirmed and ask জুয়েল in Bengali to confirm exactly enabling auto-reply. Only after explicit yes, re-call with identical arguments and confirmed=true."
                 )
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
@@ -812,6 +824,10 @@ class GeminiLiveClient(
                         put("name", JSONObject().apply {
                             put("type", "STRING")
                             put("description", "Contact name for add_target/remove_target.")
+                        })
+                        put("confirmed", JSONObject().apply {
+                            put("type", "BOOLEAN")
+                            put("description", "Set true only after জুয়েল explicitly says yes to this exact action.")
                         })
                     })
                     put("required", JSONArray().put("action"))
@@ -866,10 +882,7 @@ class GeminiLiveClient(
                 put("name", "agent_run")
                 put(
                     "description",
-                    "Run the autonomous screen agent: Aero looks at the screen, plans " +
-                        "steps and executes taps/types/navigation by itself until the " +
-                        "goal is done. Use when the user says 'agent chalao', 'task " +
-                        "karo', 'kaam kar do <goal>', 'khud kar'."
+                    "Run the autonomous screen agent. First call without confirmed and ask জুয়েল in Bengali to confirm exactly the stated goal. Only after explicit yes, re-call with identical arguments and confirmed=true."
                 )
                 put("parameters", JSONObject().apply {
                     put("type", "OBJECT")
@@ -877,6 +890,10 @@ class GeminiLiveClient(
                         put("goal", JSONObject().apply {
                             put("type", "STRING")
                             put("description", "The user's goal, e.g. 'Instagram kholo aur reels search karo'.")
+                        })
+                        put("confirmed", JSONObject().apply {
+                            put("type", "BOOLEAN")
+                            put("description", "Set true only after জুয়েল explicitly says yes to this exact goal.")
                         })
                     })
                     put("required", JSONArray().put("goal"))

@@ -168,28 +168,27 @@ object AeroTools {
         "whatsapp_autoreply" -> {
             val action = call.args.optString("action").trim().lowercase()
             val name = call.args.optString("name").trim()
-            val status = when (action) {
-                "on" -> {
-                    WhatsAppAutoReply.setEnabled(ctx, true)
-                    val targets = WhatsAppAutoReply.allowlist(ctx)
-                    if (targets.isEmpty()) "WhatsApp auto-reply ON (sabke liye)."
-                    else "WhatsApp auto-reply ON — sirf ${targets.joinToString(", ")}."
+            if (action == "on") {
+                val summary = if (name.isBlank()) {
+                    "WhatsApp স্বয়ংক্রিয় উত্তর চালু করা"
+                } else {
+                    "WhatsApp-এ $name-এর জন্য স্বয়ংক্রিয় উত্তর চালু করা"
                 }
-                "off" -> {
-                    WhatsAppAutoReply.setEnabled(ctx, false)
-                    "WhatsApp auto-reply OFF."
+                val confirmation = SafetyGate.check(
+                    "whatsapp_autoreply:$name",
+                    summary,
+                    call.args.optBoolean("confirmed", false)
+                )
+                if (confirmation != null) {
+                    ToolResponse(call.id, call.name, JSONObject().put("status", confirmation))
+                } else {
+                    val status = autoReplyStatus(ctx, action, name)
+                    ToolResponse(call.id, call.name, JSONObject().put("status", status))
                 }
-                "add_target" -> {
-                    WhatsAppAutoReply.addTarget(ctx, name)
-                    "Auto-reply sirf $name ke liye."
-                }
-                "remove_target" -> {
-                    WhatsAppAutoReply.removeTarget(ctx, name)
-                    "$name auto-reply se hata diya."
-                }
-                else -> "Unknown auto-reply action: $action"
+            } else {
+                val status = autoReplyStatus(ctx, action, name)
+                ToolResponse(call.id, call.name, JSONObject().put("status", status))
             }
-            ToolResponse(call.id, call.name, JSONObject().put("status", status))
         }
 
         "device_status" -> ToolResponse(
@@ -222,9 +221,40 @@ object AeroTools {
 
         "agent_run" -> {
             val goal = call.args.optString("goal").trim()
-            ToolResponse(call.id, call.name, JSONObject().put("status", ScreenAgent.start(ctx, goal)))
+            val confirmation = SafetyGate.check(
+                "agent_run",
+                "স্ক্রিন এজেন্ট দিয়ে এই কাজটি করা: $goal",
+                call.args.optBoolean("confirmed", false)
+            )
+            if (confirmation != null) {
+                ToolResponse(call.id, call.name, JSONObject().put("status", confirmation))
+            } else {
+                ToolResponse(call.id, call.name, JSONObject().put("status", ScreenAgent.start(ctx, goal)))
+            }
         }
 
         else -> null
+    }
+
+    private fun autoReplyStatus(ctx: Context, action: String, name: String): String = when (action) {
+        "on" -> {
+            WhatsAppAutoReply.setEnabled(ctx, true)
+            val targets = WhatsAppAutoReply.allowlist(ctx)
+            if (targets.isEmpty()) "হোয়াটসঅ্যাপের স্বয়ংক্রিয় উত্তর চালু হয়েছে (সবার জন্য)।"
+            else "হোয়াটসঅ্যাপের স্বয়ংক্রিয় উত্তর চালু হয়েছে — শুধু ${targets.joinToString(", ")}।"
+        }
+        "off" -> {
+            WhatsAppAutoReply.setEnabled(ctx, false)
+            "হোয়াটসঅ্যাপের স্বয়ংক্রিয় উত্তর বন্ধ হয়েছে।"
+        }
+        "add_target" -> {
+            WhatsAppAutoReply.addTarget(ctx, name)
+            "Auto-reply sirf $name ke liye."
+        }
+        "remove_target" -> {
+            WhatsAppAutoReply.removeTarget(ctx, name)
+            "$name auto-reply se hata diya."
+        }
+        else -> "Unknown auto-reply action: $action"
     }
 }
