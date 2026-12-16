@@ -39,7 +39,7 @@ jobs:
           FORGE_KEYSTORE_PASSWORD: ${{ secrets.FORGE_KEYSTORE_PASSWORD }}
           FORGE_KEY_ALIAS: ${{ secrets.FORGE_KEY_ALIAS }}
           FORGE_KEY_PASSWORD: ${{ secrets.FORGE_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon :app:assembleRelease
+        run: chmod +x gradlew && ./gradlew --no-daemon :app:assembleRelease
 
       - name: Stage APK
         run: |
